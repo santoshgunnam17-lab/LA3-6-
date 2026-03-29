@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        th {
+            background-color: #333;
+            color: white;
+        }
+    </style>
+
+    <script>
+        // Global array
+        var students = [];
+
+        // Constructor (object)
+        function Student(name, age, course) {
+            this.name = name;
+            this.age = age;
+            this.course = course;
+
+            // Method using this
+            this.getDetails = function() {
+                return this.name + " - " + this.age + " - " + this.course;
+            };
+        }
+
+        // Add student
+        function addStudent() {
+            var form = document.getElementById("studentForm");
+
+            var name = form.elements["name"].value;
+            var age = form.elements["age"].value;
+            var course = form.elements["course"].value;
+
+            var student = new Student(name, age, course);
+            students.push(student);
+
+            displayStudents();
+
+            form.reset();
+            form.elements["name"].focus();
+        }
+
+        // Display students dynamically
+        function displayStudents() {
+            var table = "<tr><th>Name</th><th>Age</th><th>Course</th></tr>";
+
+            for (var i = 0; i < students.length; i++) {
+                table += "<tr>" +
+                    "<td>" + students[i].name + "</td>" +
+                    "<td>" + students[i].age + "</td>" +
+                    "<td>" + students[i].course + "</td>" +
+                    "</tr>";
+            }
+
+            document.getElementById("output").innerHTML = table;
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2>Student Information System</h2>
+
+    <div class="container">
+        <form id="studentForm">
+            <input type="text" name="name" placeholder="Student Name"><br>
+            <input type="number" name="age" placeholder="Age"><br>
+            <input type="text" name="course" placeholder="Course"><br>
+
+            <button type="button" onclick="addStudent()">Add Student</button>
+        </form>
+    </div>
+
+    <table id="output"></table>
+    <p><b>Name: G.V S N Santosh<br>Reg no: 24BCT0297</b></p>
+
+</body>
+</html>
